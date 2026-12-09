@@ -27,7 +27,11 @@ export default function GeoLocation () {
     
     if (lat && lng) {
         
-        const key = `pk.b131c6ee31d8626a51a088b9e39e7bd9`
+        const key = process.env.REACT_APP_LOCATIONIQ_KEY
+        if (!key) {
+            console.log("REACT_APP_LOCATIONIQ_KEY is not set")
+            return
+        }
         const url = `https://us1.locationiq.com/v1/reverse?key=${key}&lat=${lat}&lon=${lng}&format=json&`
         
         axios.get(url)

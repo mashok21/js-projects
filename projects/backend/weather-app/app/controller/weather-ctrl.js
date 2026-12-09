@@ -20,7 +20,11 @@ weatherCtrl.show = async (req, res) => {
         }
 
         // If not found in the database, query LocationIQ API
-        const apiKey = 'pk.b131c6ee31d8626a51a088b9e39e7bd9';
+        const apiKey = process.env.LOCATIONIQ_API_KEY;
+        if (!apiKey) {
+            console.error("LOCATIONIQ_API_KEY is not set");
+            return res.status(500).json({ error: "Geocoding is not configured" });
+        }
         const encodedLocation = encodeURIComponent(location);
         const locationIqUrl = `https://us1.locationiq.com/v1/search?key=${apiKey}&q=${encodedLocation}&format=json`;
 
